@@ -1,0 +1,57 @@
+import java.util.*;
+
+public class RDP {
+    static String input;
+    static int i = 0;
+
+    public static void match(char c) {
+        if (i < input.length() && input.charAt(i) == c)
+            i++;
+        else {
+            System.out.println("Syntax Error at: " + input.charAt(i));
+            System.exit(0);
+        }
+    }
+
+    public static void E() {
+        T();
+        while (i < input.length() && input.charAt(i) == '+') {
+            match('+');
+            T();
+        }
+    }
+
+    public static void T() {
+        F();
+        while (i < input.length() && input.charAt(i) == '*') {
+            match('*');
+            F();
+        }
+    }
+
+    public static void F() {
+        if (input.charAt(i) == '(') {
+            match('(');
+            E();
+            match(')');
+        } else if (Character.isAlphabetic(input.charAt(i))) {
+            i++;
+        } else {
+            System.out.println("Syntax Error at: " + input.charAt(i));
+            System.exit(0);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter expression: ");
+        input = sc.next();
+
+        E();
+
+        if (i == input.length())
+            System.out.println("Valid Expression");
+        else
+            System.out.println("Invalid Expression");
+    }
+}
